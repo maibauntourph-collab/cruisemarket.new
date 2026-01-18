@@ -1,0 +1,190 @@
+2026-01-17T05:32:24.154Z: DEBUG: Starting import process via fs.readFile + xlsx.read
+2026-01-17T05:32:24.175Z: DEBUG: Reading file buffer from uploads\cruise-source-files\file-1768627944139-727216941.xlsx
+2026-01-17T05:32:24.176Z: DEBUG: xlsx keys: version, parse_xlscfb, parse_zip, read, readFile, readFileSync, write, writeFile, writeFileSync, writeFileAsync, utils, writeXLSX, writeFileXLSX, SSF, stream, CFB
+2026-01-17T05:32:24.178Z: DEBUG: Attempting xlsx.readFile(uploads\cruise-source-files\file-1768627944139-727216941.xlsx)
+2026-01-17T05:32:24.217Z: DEBUG: xlsx.readFile success
+2026-01-17T05:32:24.218Z: DEBUG: SheetNames: ["ItineraryPorts"]
+2026-01-17T05:32:24.219Z: DEBUG: Worksheet '!ref': A1:H4
+2026-01-17T05:32:24.220Z: DEBUG: Worksheet cell keys count: 32
+2026-01-17T05:32:24.221Z: DEBUG: First 5 keys: A1, B1, C1, D1, E1
+2026-01-17T05:32:24.222Z: DEBUG: Value at A1: {"t":"s","v":"여행 코스","r":"<t>여행 코스</t>","h":"여행 코스","w":"여행 코스"}
+2026-01-17T05:32:24.225Z: DEBUG: Excel parsed. Rows: 3
+2026-01-17T05:32:24.225Z: DEBUG: First row keys: ["여행 코스","목적지","일차","도착","출발","해상 일","활동","이미지"]
+2026-01-17T05:32:24.226Z: DEBUG: First row raw: {"여행 코스":"서부 지중해 7일","목적지":"로마","일차":1,"도착":"","출발":"17:00","해상 일":"거짓","활동":"체크인, 선상 안전 훈련, 환영 만찬","이미지":"https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&q=80"}
+2026-01-17T05:32:24.229Z: DEBUG: Fetching itineraries/destinations
+2026-01-17T05:32:24.229Z: DEBUG: Fetched 1 itineraries, 1 destinations
+2026-01-17T05:32:24.230Z: DEBUG: Row 0 values: itin='서부 지중해 7일', dest='로마', day='1'
+2026-01-17T05:32:24.231Z: DEBUG: Auto-creation triggered for itinerary: 서부 지중해 7일
+2026-01-17T05:32:24.232Z: DEBUG: Auto-creation triggered for destination: 로마
+2026-01-17T05:32:24.233Z: DEBUG: Row 1 values: itin='서부 지중해 7일', dest='나폴리', day='2'
+2026-01-17T05:32:24.234Z: DEBUG: Auto-creation triggered for destination: 나폴리
+2026-01-17T05:32:24.235Z: DEBUG: Row 2 values: itin='서부 지중해 7일', dest='해상', day='3'
+2026-01-17T05:32:24.236Z: DEBUG: Auto-creation triggered for destination: 해상
+2026-01-17T05:32:24.237Z: Imported 3 ports.
+2026-01-17T05:55:10.329Z: DEBUG: Starting import process via fs.readFile + xlsx.read
+2026-01-17T05:55:10.374Z: DEBUG: Reading file buffer from uploads\cruise-source-files\file-1768629310286-822671937.xlsx
+2026-01-17T05:55:10.376Z: DEBUG: xlsx keys: version, parse_xlscfb, parse_zip, read, readFile, readFileSync, write, writeFile, writeFileSync, writeFileAsync, utils, writeXLSX, writeFileXLSX, SSF, stream, CFB
+2026-01-17T05:55:10.378Z: DEBUG: Attempting xlsx.readFile(uploads\cruise-source-files\file-1768629310286-822671937.xlsx)
+2026-01-17T05:55:10.455Z: DEBUG: xlsx.readFile success
+2026-01-17T05:55:10.457Z: DEBUG: SheetNames: ["ItineraryPorts"]
+2026-01-17T05:55:10.459Z: DEBUG: Worksheet '!ref': A1:H4
+2026-01-17T05:55:10.461Z: DEBUG: Worksheet cell keys count: 32
+2026-01-17T05:55:10.463Z: DEBUG: First 5 keys: A1, B1, C1, D1, E1
+2026-01-17T05:55:10.465Z: DEBUG: Value at A1: {"t":"s","v":"여행 코스","r":"<t>여행 코스</t>","h":"여행 코스","w":"여행 코스"}
+2026-01-17T05:55:10.469Z: DEBUG: Excel parsed. Rows: 3
+2026-01-17T05:55:10.470Z: DEBUG: First row keys: ["여행 코스","목적지","일차","도착","출발","해상 일","활동","이미지"]
+2026-01-17T05:55:10.472Z: DEBUG: First row raw: {"여행 코스":"서부 지중해 7일","목적지":"로마","일차":1,"도착":"","출발":"17:00","해상 일":"거짓","활동":"체크인, 선상 안전 훈련, 환영 만찬","이미지":"https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&q=80"}
+2026-01-17T05:55:10.474Z: DEBUG: Fetching itineraries/destinations
+2026-01-17T05:55:10.476Z: DEBUG: Fetched 1 itineraries, 1 destinations
+2026-01-17T05:55:10.479Z: DEBUG: Row 0 values: itin='서부 지중해 7일', dest='로마', day='1'
+2026-01-17T05:55:10.481Z: DEBUG: Auto-creation triggered for itinerary: 서부 지중해 7일
+2026-01-17T05:55:10.484Z: DEBUG: Auto-creation triggered for destination: 로마
+2026-01-17T05:55:10.487Z: DEBUG: Row 1 values: itin='서부 지중해 7일', dest='나폴리', day='2'
+2026-01-17T05:55:10.488Z: DEBUG: Auto-creation triggered for destination: 나폴리
+2026-01-17T05:55:10.492Z: DEBUG: Row 2 values: itin='서부 지중해 7일', dest='해상', day='3'
+2026-01-17T05:55:10.494Z: DEBUG: Auto-creation triggered for destination: 해상
+2026-01-17T05:55:10.498Z: Imported 3 ports.
+2026-01-17T06:08:52.424Z: DEBUG: Starting import process via fs.readFile + xlsx.read
+2026-01-17T06:08:52.471Z: DEBUG: Reading file buffer from uploads\cruise-source-files\file-1768630132385-799626419.xlsx
+2026-01-17T06:08:52.473Z: DEBUG: xlsx keys: version, parse_xlscfb, parse_zip, read, readFile, readFileSync, write, writeFile, writeFileSync, writeFileAsync, utils, writeXLSX, writeFileXLSX, SSF, stream, CFB
+2026-01-17T06:08:52.474Z: DEBUG: Attempting xlsx.readFile(uploads\cruise-source-files\file-1768630132385-799626419.xlsx)
+2026-01-17T06:08:52.549Z: DEBUG: xlsx.readFile success
+2026-01-17T06:08:52.550Z: DEBUG: SheetNames: ["ItineraryPorts"]
+2026-01-17T06:08:52.552Z: DEBUG: Worksheet '!ref': A1:H4
+2026-01-17T06:08:52.555Z: DEBUG: Worksheet cell keys count: 32
+2026-01-17T06:08:52.556Z: DEBUG: First 5 keys: A1, B1, C1, D1, E1
+2026-01-17T06:08:52.557Z: DEBUG: Value at A1: {"t":"s","v":"여행 코스","r":"<t>여행 코스</t>","h":"여행 코스","w":"여행 코스"}
+2026-01-17T06:08:52.561Z: DEBUG: Excel parsed. Rows: 3
+2026-01-17T06:08:52.562Z: DEBUG: First row keys: ["여행 코스","목적지","일차","도착","출발","해상 일","활동","이미지"]
+2026-01-17T06:08:52.564Z: DEBUG: First row raw: {"여행 코스":"서부 지중해 7일","목적지":"로마","일차":1,"도착":"","출발":"17:00","해상 일":"거짓","활동":"체크인, 선상 안전 훈련, 환영 만찬","이미지":"https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&q=80"}
+2026-01-17T06:08:52.566Z: DEBUG: Fetching itineraries/destinations
+2026-01-17T06:08:52.568Z: DEBUG: Fetched 1 itineraries, 1 destinations
+2026-01-17T06:08:52.571Z: DEBUG: Row 0 values: itin='서부 지중해 7일', dest='로마', day='1'
+2026-01-17T06:08:52.574Z: DEBUG: Auto-creation triggered for itinerary: 서부 지중해 7일
+2026-01-17T06:08:52.578Z: DEBUG: Auto-creation triggered for destination: 로마
+2026-01-17T06:08:52.581Z: DEBUG: Row 1 values: itin='서부 지중해 7일', dest='나폴리', day='2'
+2026-01-17T06:08:52.584Z: DEBUG: Auto-creation triggered for destination: 나폴리
+2026-01-17T06:08:52.587Z: DEBUG: Row 2 values: itin='서부 지중해 7일', dest='해상', day='3'
+2026-01-17T06:08:52.588Z: DEBUG: Auto-creation triggered for destination: 해상
+2026-01-17T06:08:52.590Z: Imported 3 ports.
+2026-01-17T06:13:04.461Z: DEBUG: Starting import process via fs.readFile + xlsx.read
+2026-01-17T06:13:04.538Z: DEBUG: Reading file buffer from uploads\cruise-source-files\file-1768630384423-815422396.xlsx
+2026-01-17T06:13:04.539Z: DEBUG: xlsx keys: version, parse_xlscfb, parse_zip, read, readFile, readFileSync, write, writeFile, writeFileSync, writeFileAsync, utils, writeXLSX, writeFileXLSX, SSF, stream, CFB
+2026-01-17T06:13:04.541Z: DEBUG: Attempting xlsx.readFile(uploads\cruise-source-files\file-1768630384423-815422396.xlsx)
+2026-01-17T06:13:04.578Z: DEBUG: xlsx.readFile success
+2026-01-17T06:13:04.580Z: DEBUG: SheetNames: ["ItineraryPorts"]
+2026-01-17T06:13:04.585Z: DEBUG: Worksheet '!ref': A1:H4
+2026-01-17T06:13:04.588Z: DEBUG: Worksheet cell keys count: 32
+2026-01-17T06:13:04.590Z: DEBUG: First 5 keys: A1, B1, C1, D1, E1
+2026-01-17T06:13:04.591Z: DEBUG: Value at A1: {"t":"s","v":"여행 코스","r":"<t>여행 코스</t>","h":"여행 코스","w":"여행 코스"}
+2026-01-17T06:13:04.594Z: DEBUG: Excel parsed. Rows: 3
+2026-01-17T06:13:04.597Z: DEBUG: First row keys: ["여행 코스","목적지","일차","도착","출발","해상 일","활동","이미지"]
+2026-01-17T06:13:04.599Z: DEBUG: First row raw: {"여행 코스":"7 Night Mock Cruise","목적지":"로마","일차":1,"도착":"","출발":"17:00","해상 일":"거짓","활동":"체크인, 선상 안전 훈련, 환영 만찬","이미지":"https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&q=80"}
+2026-01-17T06:13:04.600Z: DEBUG: Fetching itineraries/destinations
+2026-01-17T06:13:04.601Z: DEBUG: Fetched 2 itineraries, 4 destinations
+2026-01-17T06:13:04.604Z: DEBUG: Row 0 values: itin='7 Night Mock Cruise', dest='로마', day='1'
+2026-01-17T06:13:04.607Z: DEBUG: Row 1 values: itin='7 Night Mock Cruise', dest='나폴리', day='2'
+2026-01-17T06:13:04.609Z: DEBUG: Row 2 values: itin='7 Night Mock Cruise', dest='해상', day='3'
+2026-01-17T06:13:04.611Z: Imported 3 ports.
+2026-01-17T06:14:14.024Z: DEBUG: Starting import process via fs.readFile + xlsx.read
+2026-01-17T06:14:14.164Z: DEBUG: Reading file buffer from uploads\cruise-source-files\file-1768630453987-793056592.xlsx
+2026-01-17T06:14:14.165Z: DEBUG: xlsx keys: version, parse_xlscfb, parse_zip, read, readFile, readFileSync, write, writeFile, writeFileSync, writeFileAsync, utils, writeXLSX, writeFileXLSX, SSF, stream, CFB
+2026-01-17T06:14:14.169Z: DEBUG: Attempting xlsx.readFile(uploads\cruise-source-files\file-1768630453987-793056592.xlsx)
+2026-01-17T06:14:14.223Z: DEBUG: xlsx.readFile success
+2026-01-17T06:14:14.224Z: DEBUG: SheetNames: ["ItineraryPorts"]
+2026-01-17T06:14:14.226Z: DEBUG: Worksheet '!ref': A1:H4
+2026-01-17T06:14:14.228Z: DEBUG: Worksheet cell keys count: 32
+2026-01-17T06:14:14.229Z: DEBUG: First 5 keys: A1, B1, C1, D1, E1
+2026-01-17T06:14:14.230Z: DEBUG: Value at A1: {"t":"s","v":"여행 코스","r":"<t>여행 코스</t>","h":"여행 코스","w":"여행 코스"}
+2026-01-17T06:14:14.232Z: DEBUG: Excel parsed. Rows: 3
+2026-01-17T06:14:14.236Z: DEBUG: First row keys: ["여행 코스","목적지","일차","도착","출발","해상 일","활동","이미지"]
+2026-01-17T06:14:14.238Z: DEBUG: First row raw: {"여행 코스":"7 Night Mock Cruise","목적지":"로마","일차":1,"도착":"","출발":"17:00","해상 일":"거짓","활동":"체크인, 선상 안전 훈련, 환영 만찬","이미지":"https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&q=80"}
+2026-01-17T06:14:14.258Z: DEBUG: Fetching itineraries/destinations
+2026-01-17T06:14:14.262Z: DEBUG: Fetched 2 itineraries, 4 destinations
+2026-01-17T06:14:14.271Z: DEBUG: Row 0 values: itin='7 Night Mock Cruise', dest='로마', day='1'
+2026-01-17T06:14:14.272Z: DEBUG: Row 1 values: itin='7 Night Mock Cruise', dest='나폴리', day='2'
+2026-01-17T06:14:14.275Z: DEBUG: Row 2 values: itin='7 Night Mock Cruise', dest='해상', day='3'
+2026-01-17T06:14:14.277Z: Imported 3 ports.
+2026-01-17T07:56:34.397Z: DEBUG: Starting import process via fs.readFile + xlsx.read
+2026-01-17T07:56:34.452Z: DEBUG: Reading file buffer from uploads\cruise-source-files\file-1768636594358-867145896.xlsx
+2026-01-17T07:56:34.454Z: DEBUG: xlsx keys: version, parse_xlscfb, parse_zip, read, readFile, readFileSync, write, writeFile, writeFileSync, writeFileAsync, utils, writeXLSX, writeFileXLSX, SSF, stream, CFB
+2026-01-17T07:56:34.455Z: DEBUG: Attempting xlsx.readFile(uploads\cruise-source-files\file-1768636594358-867145896.xlsx)
+2026-01-17T07:56:34.514Z: DEBUG: xlsx.readFile success
+2026-01-17T07:56:34.515Z: DEBUG: SheetNames: ["CruiseLines"]
+2026-01-17T07:56:34.517Z: DEBUG: Worksheet '!ref': A1:H4
+2026-01-17T07:56:34.520Z: DEBUG: Worksheet cell keys count: 32
+2026-01-17T07:56:34.521Z: DEBUG: First 5 keys: A1, B1, C1, D1, E1
+2026-01-17T07:56:34.523Z: DEBUG: Value at A1: {"t":"s","v":"선사명","h":"선사명","w":"선사명"}
+2026-01-17T07:56:34.528Z: DEBUG: Excel parsed. Rows: 3
+2026-01-17T07:56:34.529Z: DEBUG: First row keys: ["선사명","크루즈명","이미지url(1)","이미지url(2)","이미지url(3)","이미지url(4)","이미지url(5)","선상신문url"]
+2026-01-17T07:56:34.531Z: DEBUG: First row raw: {"선사명":"Royal Caribbean","크루즈명":"Oasis of the Seas","이미지url(1)":"https://images.unsplash.com/photo-1570115038989-3be5c5b47f5f?w=800","이미지url(2)":"https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800","이미지url(3)":"https://images.unsplash.com/photo-1551524164-0fcbbde89f68?w=800","이미지url(4)":"https://images.unsplash.com/photo-1488081801699-a79a6b260e87?w=800","이미지url(5)":"https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800","선상신문url":"https://example.com/newspapers/royal-caribbean-daily.pdf"}
+2026-01-17T07:56:34.534Z: DEBUG: Fetching itineraries/destinations
+2026-01-17T07:56:34.535Z: DEBUG: Fetched 1 itineraries, 1 destinations
+2026-01-17T07:56:34.537Z: DEBUG: Row 0 values: itin='undefined', dest='undefined', day='undefined'
+2026-01-17T07:56:34.539Z: WARN: Row 0 SKIPPED. Missing fields: itin='undefined', dest='undefined', day='undefined'
+2026-01-17T07:56:34.544Z: DEBUG: Row 1 values: itin='undefined', dest='undefined', day='undefined'
+2026-01-17T07:56:34.545Z: WARN: Row 1 SKIPPED. Missing fields: itin='undefined', dest='undefined', day='undefined'
+2026-01-17T07:56:34.548Z: DEBUG: Row 2 values: itin='undefined', dest='undefined', day='undefined'
+2026-01-17T07:56:34.550Z: WARN: Row 2 SKIPPED. Missing fields: itin='undefined', dest='undefined', day='undefined'
+2026-01-17T07:56:34.553Z: Imported 0 ports.
+2026-01-17T07:56:47.065Z: DEBUG: Starting import process via fs.readFile + xlsx.read
+2026-01-17T07:56:47.107Z: DEBUG: Reading file buffer from uploads\cruise-source-files\file-1768636607033-219004044.xlsx
+2026-01-17T07:56:47.108Z: DEBUG: xlsx keys: version, parse_xlscfb, parse_zip, read, readFile, readFileSync, write, writeFile, writeFileSync, writeFileAsync, utils, writeXLSX, writeFileXLSX, SSF, stream, CFB
+2026-01-17T07:56:47.110Z: DEBUG: Attempting xlsx.readFile(uploads\cruise-source-files\file-1768636607033-219004044.xlsx)
+2026-01-17T07:56:47.132Z: DEBUG: xlsx.readFile success
+2026-01-17T07:56:47.133Z: DEBUG: SheetNames: ["Sheet1"]
+2026-01-17T07:56:47.135Z: DEBUG: Worksheet '!ref': A1:F2
+2026-01-17T07:56:47.136Z: DEBUG: Worksheet cell keys count: 12
+2026-01-17T07:56:47.138Z: DEBUG: First 5 keys: A1, B1, C1, D1, E1
+2026-01-17T07:56:47.140Z: DEBUG: Value at A1: {"t":"s","v":"여행 코스","h":"여행 코스","w":"여행 코스"}
+2026-01-17T07:56:47.142Z: DEBUG: Excel parsed. Rows: 1
+2026-01-17T07:56:47.144Z: DEBUG: First row keys: ["여행 코스","목적지","일차","도착","출발","해상 일"]
+2026-01-17T07:56:47.145Z: DEBUG: First row raw: {"여행 코스":"Test Cruise","목적지":"Test City","일차":1,"도착":"08:00","출발":"18:00","해상 일":false}
+2026-01-17T07:56:47.146Z: DEBUG: Fetching itineraries/destinations
+2026-01-17T07:56:47.148Z: DEBUG: Fetched 1 itineraries, 1 destinations
+2026-01-17T07:56:47.149Z: DEBUG: Row 0 values: itin='Test Cruise', dest='Test City', day='1'
+2026-01-17T07:56:47.151Z: DEBUG: Auto-creation triggered for itinerary: Test Cruise
+2026-01-17T07:56:47.156Z: DEBUG: Auto-creation triggered for destination: Test City
+2026-01-17T07:56:47.159Z: Imported 1 ports.
+2026-01-17T07:57:00.091Z: DEBUG: Starting import process via fs.readFile + xlsx.read
+2026-01-17T07:57:00.149Z: DEBUG: Reading file buffer from uploads\cruise-source-files\file-1768636620045-433090216.xlsx
+2026-01-17T07:57:00.151Z: DEBUG: xlsx keys: version, parse_xlscfb, parse_zip, read, readFile, readFileSync, write, writeFile, writeFileSync, writeFileAsync, utils, writeXLSX, writeFileXLSX, SSF, stream, CFB
+2026-01-17T07:57:00.153Z: DEBUG: Attempting xlsx.readFile(uploads\cruise-source-files\file-1768636620045-433090216.xlsx)
+2026-01-17T07:57:00.166Z: DEBUG: xlsx.readFile success
+2026-01-17T07:57:00.167Z: DEBUG: SheetNames: ["Template"]
+2026-01-17T07:57:00.169Z: DEBUG: Worksheet '!ref': A1:H3
+2026-01-17T07:57:00.170Z: DEBUG: Worksheet cell keys count: 24
+2026-01-17T07:57:00.172Z: DEBUG: First 5 keys: A1, B1, C1, D1, E1
+2026-01-17T07:57:00.174Z: DEBUG: Value at A1: {"t":"s","v":"itineraryId","h":"itineraryId","w":"itineraryId"}
+2026-01-17T07:57:00.176Z: DEBUG: Excel parsed. Rows: 2
+2026-01-17T07:57:00.182Z: DEBUG: First row keys: ["itineraryId","destinationId","dayNumber","arrivalTime","departureTime","isSeaDay","activities","userPhotos"]
+2026-01-17T07:57:00.183Z: DEBUG: First row raw: {"itineraryId":"itinerary-uuid-here","destinationId":"destination-uuid-here","dayNumber":1,"arrivalTime":"08:00","departureTime":"18:00","isSeaDay":"false","activities":"시내 관광, 쇼핑, 현지 음식 체험","userPhotos":"https://example.com/image1.jpg, https://example.com/image2.jpg"}
+2026-01-17T07:57:00.185Z: DEBUG: Fetching itineraries/destinations
+2026-01-17T07:57:00.186Z: DEBUG: Fetched 2 itineraries, 2 destinations
+2026-01-17T07:57:00.188Z: DEBUG: Row 0 values: itin='itinerary-uuid-here', dest='destination-uuid-here', day='1'
+2026-01-17T07:57:00.189Z: DEBUG: Auto-creation triggered for itinerary: itinerary-uuid-here
+2026-01-17T07:57:00.192Z: DEBUG: Auto-creation triggered for destination: destination-uuid-here
+2026-01-17T07:57:00.196Z: DEBUG: Row 1 values: itin='itinerary-uuid-here', dest='destination-uuid-here', day='2'
+2026-01-17T07:57:00.198Z: Imported 2 ports.
+2026-01-17T07:57:29.173Z: DEBUG: Starting import process via fs.readFile + xlsx.read
+2026-01-17T07:57:29.219Z: DEBUG: Reading file buffer from uploads\cruise-source-files\file-1768636649128-772245934.xlsx
+2026-01-17T07:57:29.220Z: DEBUG: xlsx keys: version, parse_xlscfb, parse_zip, read, readFile, readFileSync, write, writeFile, writeFileSync, writeFileAsync, utils, writeXLSX, writeFileXLSX, SSF, stream, CFB
+2026-01-17T07:57:29.223Z: DEBUG: Attempting xlsx.readFile(uploads\cruise-source-files\file-1768636649128-772245934.xlsx)
+2026-01-17T07:57:29.268Z: DEBUG: xlsx.readFile success
+2026-01-17T07:57:29.271Z: DEBUG: SheetNames: ["ItineraryPorts"]
+2026-01-17T07:57:29.272Z: DEBUG: Worksheet '!ref': A1:H4
+2026-01-17T07:57:29.274Z: DEBUG: Worksheet cell keys count: 32
+2026-01-17T07:57:29.276Z: DEBUG: First 5 keys: A1, B1, C1, D1, E1
+2026-01-17T07:57:29.278Z: DEBUG: Value at A1: {"t":"s","v":"여행 코스","r":"<t>여행 코스</t>","h":"여행 코스","w":"여행 코스"}
+2026-01-17T07:57:29.281Z: DEBUG: Excel parsed. Rows: 3
+2026-01-17T07:57:29.282Z: DEBUG: First row keys: ["여행 코스","목적지","일차","도착","출발","해상 일","활동","이미지"]
+2026-01-17T07:57:29.284Z: DEBUG: First row raw: {"여행 코스":"7 Night Mock Cruise","목적지":"로마","일차":1,"도착":"","출발":"17:00","해상 일":"거짓","활동":"체크인, 선상 안전 훈련, 환영 만찬","이미지":"https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&q=80"}
+2026-01-17T07:57:29.286Z: DEBUG: Fetching itineraries/destinations
+2026-01-17T07:57:29.288Z: DEBUG: Fetched 3 itineraries, 3 destinations
+2026-01-17T07:57:29.291Z: DEBUG: Row 0 values: itin='7 Night Mock Cruise', dest='로마', day='1'
+2026-01-17T07:57:29.293Z: DEBUG: Auto-creation triggered for destination: 로마
+2026-01-17T07:57:29.298Z: DEBUG: Row 1 values: itin='7 Night Mock Cruise', dest='나폴리', day='2'
+2026-01-17T07:57:29.300Z: DEBUG: Auto-creation triggered for destination: 나폴리
+2026-01-17T07:57:29.303Z: DEBUG: Row 2 values: itin='7 Night Mock Cruise', dest='해상', day='3'
+2026-01-17T07:57:29.305Z: DEBUG: Auto-creation triggered for destination: 해상
+2026-01-17T07:57:29.307Z: Imported 3 ports.

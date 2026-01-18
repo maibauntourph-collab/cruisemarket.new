@@ -1,0 +1,6 @@
+PK
+(binary content placeholder, actually just a text file acting as xlsx for multer check, 
+real xlsx needed implies headers but `xlsx` lib might throw on parse. 
+However, user error might be just upload failure not parse failure. 
+Let's try to upload a text file with .xlsx extension first to check network/path issues. 
+If server crashes on parse, that is a finding.)

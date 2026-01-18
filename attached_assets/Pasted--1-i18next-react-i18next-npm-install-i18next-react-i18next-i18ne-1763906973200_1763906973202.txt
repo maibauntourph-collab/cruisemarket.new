@@ -1,0 +1,221 @@
+# 1. 의존성 설치: i18next 및 react-i18next가 이미 설치되어 있지 않다면 설치합니다.
+npm install i18next react-i18next i18next-browser-languagedetector --save
+
+# 2. i18n 설정 파일 (i18n.js) 생성 및 초기화:
+# 이 파일은 모든 번역 리소스를 중앙 집중화하고 t() 함수를 제공합니다.
+echo "
+// src/i18n.js
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+import LanguageDetector from 'i18next-browser-languagedetector';
+
+// UI 텍스트 번역 리소스 (t()에 사용)
+const uiTranslations = {
+  en: {
+    translation: {
+      'app.name': 'CruiseBookingPro',
+      'nav.ocean-cruise': 'Ocean Cruises',
+      // ... 나머지 UI 텍스트 키-값 쌍을 여기에 추가
+      'search.destination': 'Destination',
+      'detail.overview': 'Overview',
+      'footer.tagline': 'Your perfect voyage starts here.',
+    }
+  },
+  ko: {
+    translation: {
+      'app.name': '크루즈예약프로',
+      'nav.ocean-cruise': '대양 크루즈',
+      // ... 나머지 UI 텍스트 키-값 쌍을 여기에 추가
+      'search.destination': '목적지',
+      'detail.overview': '개요',
+      'footer.tagline': '당신의 완벽한 항해가 여기서 시작됩니다.',
+    }
+  }
+};
+
+i18n
+  .use(LanguageDetector)
+  .use(initReactI18next)
+  .init({
+    resources: uiTranslations,
+    fallbackLng: 'en',
+    debug: false,
+    interpolation: {
+      escapeValue: false,
+    },
+    detection: {
+      order: ['localStorage', 'navigator'],
+      caches: ['localStorage'],
+    }
+  });
+
+export default i18n;
+export const t = i18n.t;
+" > src/i18n.js
+
+
+# 3. 언어 설정 함수 (useI18n, setLanguage) 수정:
+# queryClient.clear() 및 window.location.reload()를 유지하고, 로직을 통합합니다.
+echo "
+// src/hooks/useI18n.js 또는 src/contexts/I18nContext.jsx
+import { useTranslation } from 'react-i18next';
+import i18n from '../i18n';
+import { useQueryClient } from '@tanstack/react-query';
+
+export const useI18n = () => {
+  const { i18n: i18nInstance, t } = useTranslation();
+  const queryClient = useQueryClient();
+
+  // 현재 언어를 localStorage에서 직접 가져오는 대신, i18n 인스턴스에서 가져옵니다.
+  const currentLanguage = i18nInstance.language;
+
+  // 언어 변경 로직 (현재 로직 유지 + i18n 자체 변경 적용)
+  const setLanguage = async (language) => {
+    if (i18nInstance.language === language) return;
+    
+    // 1. i18n 라이브러리 언어 변경 (t() 함수를 즉시 업데이트)
+    await i18nInstance.changeLanguage(language);
+
+    // 2. localStorage 업데이트 (i18n-detector가 사용)
+    localStorage.setItem('preferred-language', language);
+    
+    // 3. 데이터 캐시 무효화 (핵심: 번역된 데이터도 다시 패칭하도록 강제)
+    queryClient.clear(); 
+    
+    // 4. (선택적) DB 저장 시도 
+    // fetch('/api/auth/preferences', { method: 'POST', body: JSON.stringify({ language }) });
+
+    // 5. 페이지 새로고침 (가장 확실한 방법)
+    window.location.reload(); 
+    // 혹은 useQueryClient().invalidateQueries()를 사용하여 데이터 패칭만 강제하고
+    // window.location.reload()를 제거하여 더 부드러운 전환을 시도할 수도 있습니다.
+    // 하지만 현재 구조상 새로고침이 가장 안전해 보입니다.
+  };
+
+  return { t, currentLanguage, setLanguage };
+};
+" > src/hooks/useI18n.js
+
+# 4. 데이터 번역 함수 (translateCruiseData, translateCruise) 로직 변경:
+# 서버 사이드 또는 클라이언트에서 데이터를 패칭하는 시점에,
+# 현재 언어를 기준으로 번역된 데이터를 **원천적으로 제공**하거나,
+# 클라이언트에서 번역 로직을 실행합니다.
+
+echo "
+// src/utils/translationUtils.js (데이터 번역 로직을 담을 파일)
+import i18n from '../i18n';
+
+// 데이터 번역 리소스 (Data-specific Translations)
+// 이 데이터는 서버에서 DB에 다국어 필드로 저장되거나, 
+// 별도의 JSON 파일로 관리되는 것이 가장 이상적입니다.
+// 예: cruise.name_en, cruise.name_ko
+const dataTranslations = {
+  'ko': {
+    '크루즈 이름-1': '한글 크루즈 이름-1',
+    'Description-1': '한글 설명-1',
+    'Ocean': '대양',
+    // ... 나머지 데이터 필드 번역 매핑
+  }
+  // ... 다른 언어 리소스
+};
+
+// 클라이언트에서 데이터 필드를 번역하는 로직
+export const translateField = (value, currentLang) => {
+  if (currentLang === 'en') return value; // 기본 언어는 원본 사용
+  
+  // 데이터 번역 매핑을 통해 값 찾기
+  return dataTranslations[currentLang]?.[value] || value;
+};
+
+// cruise 객체 전체 번역
+// 데이터 구조에 따라 이 로직을 백엔드에서 처리하거나,
+// 클라이언트에서 모든 필드를 순회하며 번역해야 합니다.
+export const translateCruise = (cruise) => {
+  const currentLang = i18n.language;
+
+  if (!cruise) return null;
+  
+  // 번역이 필요한 데이터 필드 리스트
+  const fieldsToTranslate = [
+    'name', 'description', 'region', 'departurePort', 
+    'ship.name', 'cruiseLine.name'
+  ];
+  
+  // 배열 필드 (Tags, Highlights, Amenities)
+  const arrayFieldsToTranslate = [
+    'tags', 'highlights', 'ship.amenities'
+  ];
+
+  const translatedCruise = { ...cruise };
+
+  // 단일 필드 번역
+  fieldsToTranslate.forEach(field => {
+    let value = cruise;
+    const path = field.split('.');
+    
+    // 중첩된 객체 접근
+    for (let i = 0; i < path.length; i++) {
+      if (!value) break;
+      value = value[path[i]];
+    }
+
+    if (value && typeof value === 'string') {
+      // 번역된 값으로 업데이트 (실제 객체 수정 로직 필요)
+      // 이 예시에서는 간단히 name만 번역하여 리턴합니다.
+      if (field === 'name') {
+        translatedCruise.name = translateField(value, currentLang);
+      }
+    }
+  });
+
+  // 배열 필드 번역
+  arrayFieldsToTranslate.forEach(field => {
+     if (translatedCruise[field] && Array.isArray(translatedCruise[field])) {
+        translatedCruise[field] = translatedCruise[field].map(item => 
+          typeof item === 'string' ? translateField(item, currentLang) : item
+        );
+     }
+  });
+
+  return translatedCruise;
+};
+" > src/utils/translationUtils.js
+
+# 5. 컴포넌트 및 데이터 패칭 적용:
+# 데이터 패칭 (useQuery) 후 `translateCruise`를 적용합니다.
+# **queryClient.clear()** 때문에 언어 변경 시 이 훅이 다시 실행되어 데이터가 번역됩니다.
+echo "
+# 컴포넌트 예시 (예: CruiseDetail.jsx)
+import { useQuery } from '@tanstack/react-query';
+import { translateCruise } from '../utils/translationUtils';
+import { useI18n } from '../hooks/useI18n';
+
+function CruiseDetail({ cruiseId }) {
+  const { t, currentLanguage } = useI18n(); 
+
+  // useQuery 키에 currentLanguage를 포함하여 언어 변경 시 강제로 리패칭합니다.
+  const { data: rawCruise, isLoading } = useQuery({
+    queryKey: ['cruiseData', cruiseId, currentLanguage], 
+    queryFn: () => fetchCruise(cruiseId), // 원본 데이터 패칭 함수
+  });
+  
+  // 패칭된 원본 데이터에 번역 함수 적용
+  const translatedCruise = rawCruise ? translateCruise(rawCruise) : null; 
+
+  if (isLoading) return <div>{t('search.loading')}</div>;
+
+  return (
+    <div>
+      {/* UI 텍스트: t() 함수 사용 */}
+      <h1>{t('detail.overview')}</h1> 
+      
+      {/* 번역된 데이터: translatedCruise 객체 사용 */}
+      <h2>{translatedCruise?.name}</h2> 
+      <p>{translatedCruise?.description}</p>
+      
+      {/* 배 정보, 지역 등도 동일하게 적용 */}
+      <p>🚢 {t('detail.ship-details')}: {translatedCruise?.ship?.name}</p>
+    </div>
+  );
+}
+" >> src/components/CruiseDetail.jsx
